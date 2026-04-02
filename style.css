@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: #0d2738;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app,
+#scene-root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: radial-gradient(circle at 20% 15%, #ffffff 0%, #f1f8ff 45%, #dceefe 100%);
+}
+
+#app {
+  position: relative;
+}
+
+#scene-root canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.top-bar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+}
+
+#fullscreen-btn {
+  border: 1px solid rgba(13, 39, 56, 0.2);
+  background: rgba(255, 255, 255, 0.82);
+  color: #0d2738;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#fullscreen-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(25, 86, 120, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+#fullscreen-btn:active {
+  transform: translateY(0);
+}
+
+.status {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  border-radius: 12px;
+  border: 1px solid rgba(13, 39, 56, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #234355;
+  max-width: min(70vw, 480px);
+}
+
+.status[data-type="warning"] {
+  color: #8b5b00;
+}
+
+.status[data-type="error"] {
+  color: #9f1d28;
+}
+
+.lil-gui.root {
+  --width: 320px;
+  --background-color: rgba(255, 255, 255, 0.78);
+  --text-color: #113047;
+  --title-background-color: rgba(255, 255, 255, 0.98);
+  --title-text-color: #113047;
+  --widget-color: rgba(210, 228, 242, 0.92);
+  --hover-color: rgba(189, 218, 241, 0.95);
+  --focus-color: rgba(173, 209, 236, 0.98);
+  --number-color: #00a8ff;
+  --string-color: #0f8fd8;
+  --widget-border-color: rgba(33, 69, 96, 0.14);
+  --widget-text-color: #1d3f57;
+  --name-width: 44%;
+  --font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-size: 13px;
+  border: 1px solid rgba(13, 39, 56, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 34px rgba(16, 63, 88, 0.18);
+}
+
+.lil-gui.root .controller .name {
+  color: #113047;
+  font-weight: 600;
+}
+
+.lil-gui.root .controller input,
+.lil-gui.root .controller select,
+.lil-gui.root .controller option {
+  color: #113047;
+}
+
+.lil-gui.root.gui-bottom-right {
+  top: auto;
+  right: 16px;
+  bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .lil-gui.root {
+    --width: min(88vw, 320px);
+  }
+
+  .lil-gui.root.gui-bottom-right {
+    right: 10px;
+    bottom: 10px;
+  }
+}
