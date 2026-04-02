@@ -129,6 +129,36 @@ body {
   bottom: 16px;
 }
 
+.lil-gui.root > .title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.lil-gui.root .folder {
+  border-top: 1px solid rgba(13, 39, 56, 0.08);
+  margin: 0;
+}
+
+.lil-gui.root .folder > .title {
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.15s ease;
+}
+
+.lil-gui.root .folder > .title:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.lil-gui.root .folder .children {
+  background: rgba(255, 255, 255, 0.15);
+  padding-bottom: 4px;
+}
+
+.lil-gui.root .folder .controller {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
 @media (max-width: 768px) {
   .lil-gui.root {
     --width: min(88vw, 320px);
