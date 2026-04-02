@@ -26,6 +26,21 @@ export function initUI(state, handlers) {
     .name("粒子大小")
     .onChange(handlers.onParticleSizeChange);
 
+  gui
+    .add(state, "useGestureControl")
+    .name("启用手势控制")
+    .onChange(handlers.onToggleGestureControl);
+
+  gui
+    .add(state, "gestureSensitivity", 0.5, 2.0, 0.1)
+    .name("手势敏感度")
+    .onChange(handlers.onGestureSensitivityChange);
+
+  gui
+    .add(state, "gestureSmoothing", 0.5, 0.98, 0.02)
+    .name("平滑度")
+    .onChange(handlers.onGestureSmoothingChange);
+
   const fullscreenButton = document.getElementById("fullscreen-btn");
   const onFullScreenChange = () => {
     if (!fullscreenButton) {
