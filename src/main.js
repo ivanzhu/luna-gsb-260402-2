@@ -2,12 +2,16 @@ import "./../style.css";
 import { createParticleSystem } from "./particles";
 import { createScene } from "./scene";
 import { initUI } from "./ui";
+import { createHandGestureDetector } from "./handGesture";
 
 const state = {
   shape: "sphere",
   particleCount: 8000,
   particleSize: 0.028,
-  color: "#36d8ff"
+  color: "#36d8ff",
+  gestureSensitivity: 1.0,
+  gestureSmoothing: 0.85,
+  useGestureControl: true
 };
 
 const sceneContainer = document.getElementById("scene-root");
@@ -49,7 +53,19 @@ const particles = createParticleSystem(scene, {
   shape: state.shape
 });
 
-setStatus("环境动效模式已启动。");
+const gestureDetector = createHandGestureDetector({
+  sensitivity: state.gestureSensitivity,
+  smoothing: state.gestureSmoothing,
+  onStatusChange: setStatus,
+  onOpennessChange: (openness) => {
+    if (state.useGestureControl) {
+      currentControlValue = openness;
+    }
+  }
+});
+
+let currentControlValue = 0.5;
+let useGesture = false;
 
 const ui = initUI(state, {
   onShapeChange(value) {
@@ -64,7 +80,27 @@ const ui = initUI(state, {
   onParticleSizeChange(value) {
     particles.setParticleSize(value);
   },
+  onGestureSensitivityChange(value) {
+    gestureDetector.setSensitivity(value);
+  },
+  onGestureSmoothingChange(value) {
+    gestureDetector.setSmoothing(value);
+  },
+  onToggleGestureControl(value) {
+    state.useGestureControl = value;
+    if (value) {
+      setStatus("手势控制已启用");
+    } else {
+      setStatus("已切换到环境动效模式");
+    }
+  },
   onToggleFullscreen: toggleFullscreen
+});
+
+gestureDetector.init().then(() => {
+  if (state.useGestureControl) {
+    useGesture = true;
+  }
 });
 
 let animationFrameId = 0;
@@ -74,13 +110,19 @@ const animate = (time) => {
   const dt = Math.min((time - lastTime) / 1000, 0.05);
   lastTime = time;
 
-  const ambientControl = clamp(
-    0.5 + Math.sin(time * 0.0009) * 0.14 + Math.sin(time * 0.00031 + 0.8) * 0.08,
-    0,
-    1
-  );
+  let controlValue;
 
-  particles.setControl(ambientControl);
+  if (state.useGestureControl && gestureDetector.isReady()) {
+    controlValue = currentControlValue;
+  } else {
+    controlValue = clamp(
+      0.5 + Math.sin(time * 0.0009) * 0.14 + Math.sin(time * 0.00031 + 0.8) * 0.08,
+      0,
+      1
+    );
+  }
+
+  particles.setControl(controlValue);
   particles.update(dt);
   renderer.render(scene, camera);
   animationFrameId = requestAnimationFrame(animate);
@@ -92,5 +134,6 @@ window.addEventListener("beforeunload", () => {
   cancelAnimationFrame(animationFrameId);
   ui.destroy();
   particles.dispose();
+  gestureDetector.destroy();
   disposeScene();
 });
