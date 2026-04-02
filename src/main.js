@@ -2,12 +2,16 @@ import "./../style.css";
 import { createParticleSystem } from "./particles";
 import { createScene } from "./scene";
 import { initUI } from "./ui";
+import { createHandGestureDetector } from "./handGesture";
 
 const state = {
   shape: "sphere",
   particleCount: 8000,
   particleSize: 0.028,
-  color: "#36d8ff"
+  color: "#36d8ff",
+  gestureControl: false,
+  gestureSensitivity: 1.0,
+  gestureSmoothing: 0.5
 };
 
 const sceneContainer = document.getElementById("scene-root");
@@ -49,6 +53,17 @@ const particles = createParticleSystem(scene, {
   shape: state.shape
 });
 
+let gestureControlValue = 0.5;
+
+const handGesture = createHandGestureDetector({
+  sensitivity: state.gestureSensitivity,
+  smoothing: state.gestureSmoothing,
+  onControlValue(value) {
+    gestureControlValue = value;
+  },
+  onStatus: setStatus
+});
+
 setStatus("环境动效模式已启动。");
 
 const ui = initUI(state, {
@@ -64,7 +79,24 @@ const ui = initUI(state, {
   onParticleSizeChange(value) {
     particles.setParticleSize(value);
   },
-  onToggleFullscreen: toggleFullscreen
+  onToggleFullscreen: toggleFullscreen,
+  async onGestureControlChange(enabled) {
+    if (enabled) {
+      const success = await handGesture.start();
+      if (!success) {
+        state.gestureControl = false;
+        ui.updateDisplay();
+      }
+    } else {
+      handGesture.stop();
+    }
+  },
+  onGestureSensitivityChange(value) {
+    handGesture.setSensitivity(value);
+  },
+  onGestureSmoothingChange(value) {
+    handGesture.setSmoothing(value);
+  }
 });
 
 let animationFrameId = 0;
@@ -80,7 +112,8 @@ const animate = (time) => {
     1
   );
 
-  particles.setControl(ambientControl);
+  const controlValue = state.gestureControl ? gestureControlValue : ambientControl;
+  particles.setControl(controlValue);
   particles.update(dt);
   renderer.render(scene, camera);
   animationFrameId = requestAnimationFrame(animate);
@@ -91,6 +124,7 @@ animationFrameId = requestAnimationFrame(animate);
 window.addEventListener("beforeunload", () => {
   cancelAnimationFrame(animationFrameId);
   ui.destroy();
+  handGesture.stop();
   particles.dispose();
   disposeScene();
 });
