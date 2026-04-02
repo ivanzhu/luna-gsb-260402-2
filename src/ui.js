@@ -6,7 +6,10 @@ export function initUI(state, handlers) {
   });
   gui.domElement.classList.add("gui-bottom-right");
 
-  gui
+  const generalFolder = gui.addFolder("基本设置");
+  generalFolder.open();
+
+  generalFolder
     .add(state, "shape", {
       球体: "sphere",
       圣诞树: "christmasTree"
@@ -14,17 +17,41 @@ export function initUI(state, handlers) {
     .name("形状")
     .onChange(handlers.onShapeChange);
 
-  gui.addColor(state, "color").name("颜色").onChange(handlers.onColorChange);
+  generalFolder.addColor(state, "color").name("颜色").onChange(handlers.onColorChange);
 
-  gui
+  generalFolder
     .add(state, "particleCount", 2000, 20000, 500)
     .name("粒子数")
     .onFinishChange((value) => handlers.onParticleCountChange(Math.round(value)));
 
-  gui
+  generalFolder
     .add(state, "particleSize", 0.008, 0.09, 0.002)
     .name("粒子大小")
     .onChange(handlers.onParticleSizeChange);
+
+  const controlFolder = gui.addFolder("控制模式");
+  controlFolder.open();
+
+  controlFolder
+    .add(state, "controlMode", {
+      环境动效: "ambient",
+      手势控制: "gesture"
+    })
+    .name("控制模式")
+    .onChange(handlers.onControlModeChange);
+
+  const gestureFolder = controlFolder.addFolder("手势参数");
+  gestureFolder.open();
+
+  gestureFolder
+    .add(state, "gestureSensitivity", 0.5, 2.0, 0.1)
+    .name("手势敏感度")
+    .onChange(handlers.onSensitivityChange);
+
+  gestureFolder
+    .add(state, "gestureSmoothness", 0.1, 0.9, 0.05)
+    .name("平滑度")
+    .onChange(handlers.onSmoothnessChange);
 
   const fullscreenButton = document.getElementById("fullscreen-btn");
   const onFullScreenChange = () => {
