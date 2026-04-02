@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>3D 粒子交互场</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="app">
@@ -11,6 +13,9 @@
       <div class="top-bar">
         <button id="fullscreen-btn" type="button">全屏</button>
       </div>
+      <video class="input_video" id="video" autoplay playsinline style="display: none;"></video>
+      <canvas class="input_canvas" id="input_canvas" style="display: none;"></canvas>
+      <div id="camera-preview" class="camera-preview"></div>
       <div id="status" class="status">正在初始化...</div>
     </div>
     <script type="module" src="/src/main.js"></script>
